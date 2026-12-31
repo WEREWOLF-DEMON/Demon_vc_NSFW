@@ -23,8 +23,8 @@ MONGO_URL = need("MONGO_URL")              # mongodb+srv://...
 LOG_GROUP_ID = int(env("LOG_GROUP_ID", "0"))
 
 # =============== LINKS / MEDIA ===============
-CHANNEL_URL = env("CHANNEL_URL", "https://t.me/telegram")   # apna channel
-GROUP_URL = env("GROUP_URL", "https://t.me/telegram")       # apna group
+CHANNEL_URL = env("CHANNEL_URL", "https://t.me/WerewolfDemonUpdate")   # apna channel
+GROUP_URL = env("GROUP_URL", "https://t.me/DemonxWorld")       # apna group
 START_VIDEO = "https://files.catbox.moe/34ja05.mp4"        # /start wali video
 ADDED_VIDEO = "https://files.catbox.moe/wleu9g.mp4"        # group mein add hone par
 
@@ -38,26 +38,26 @@ VCJOIN_SECONDS = 20       # #JoinedVc message itne second baad delete
 # "" ke andar premium emoji ID dalo (/emojiid se milti hai).
 # Khali chhodoge to normal emoji dikhega. Owner ke paas Telegram Premium chahiye.
 EMOJI = {
-    "fire": "",      # 🔥
-    "shield": "",    # 🛡
-    "mic": "",       # 🎙
-    "mute": "",      # 🔇
-    "unmute": "",    # 🔊
-    "crown": "",     # 👑
-    "star": "",      # ✨
-    "bell": "",      # 🔔
-    "channel": "",   # 📢
-    "group": "",     # 👥
-    "help": "",      # ❓
-    "add": "",       # ➕
-    "back": "",      # 🔙
-    "user": "",      # 👤
-    "id": "",        # 🆔
-    "ok": "",        # ✅
-    "no": "",        # ❌
-    "stats": "",     # 📊
-    "send": "",      # 📤
-    "words": "",     # 📝
+    "fire": "5424972470023104089",      # 🔥
+    "shield": "5346062337268785259",    # 🛡
+    "mic": "5348409468176571918",       # 🎙
+    "mute": "6147881101630115423",      # 🔇
+    "unmute": "5456579379167501171",    # 🔊
+    "crown": "6147595662398590152",     # 👑
+    "star": "6084551168900469683",      # ✨
+    "bell": "4918087434840834979",      # 🔔
+    "channel": "5931641120458018914",   # 📢
+    "group": "6190204538293586266",     # 👥
+    "help": "5436113877181941026",      # ❓
+    "add": "5397916757333654639",       # ➕
+    "back": "5416081784641168838",      # 🔙
+    "user": "6147894789690887892",      # 👤
+    "id": "6030656587830399914",        # 🆔
+    "ok": "6267118537752450044",        # ✅
+    "no": "5210952531676504517",        # ❌
+    "stats": "6032808241891644148",     # 📊
+    "send": "5433614747381538714",      # 📤
+    "words": "5346077597287589711",     # 📝
 }
 
 # ---------------- SPEECH ----------------
