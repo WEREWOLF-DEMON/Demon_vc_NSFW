@@ -13,10 +13,10 @@ router = Router()
 @router.message(Command("stats"), OWNER)
 async def stats(message: Message):
     await ui.send(message.reply, (
-        f"{ui.e('stats')} <b>BOT STATS</b>\n{ui.LINE}\n"
-        f"{ui.e('user')} Users: <b>{await db.count('users')}</b>\n"
-        f"{ui.e('group')} Groups: <b>{await db.count('chats')}</b>\n"
-        f"{ui.e('words')} Custom words: <b>{len(wordlist.words)}</b>"))
+        ui.title("stats", "Bot Stats")
+        + f"{ui.note('user', 'Users')}: <b>{await db.count('users')}</b>\n"
+        f"{ui.note('group', 'Groups')}: <b>{await db.count('chats')}</b>\n"
+        f"{ui.note('words', 'Custom words')}: <b>{len(wordlist.words)}</b>"))
 
 
 @router.message(Command("emojiid"), OWNER)
@@ -28,7 +28,7 @@ async def emoji_id(message: Message):
     if source.sticker and source.sticker.custom_emoji_id:
         found.append(f"<code>{source.sticker.custom_emoji_id}</code>")
     await ui.send(message.reply, "\n".join(found)
-                  or f"{ui.e('no')} Reply to a premium emoji.")
+                  or ui.note("no", "Reply to a premium emoji."))
 
 
 @router.message(Command("stickerid"), OWNER)
@@ -37,4 +37,4 @@ async def sticker_id(message: Message):
     if source and source.sticker:
         await message.reply(f"<code>{source.sticker.file_id}</code>")
     else:
-        await ui.send(message.reply, f"{ui.e('no')} Reply to a sticker.")
+        await ui.send(message.reply, ui.note("no", "Reply to a sticker."))
