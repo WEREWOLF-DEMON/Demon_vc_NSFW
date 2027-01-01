@@ -1,6 +1,6 @@
 # Gali Guard Bot
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/WEREWOLF-DEMON/Demon_vc_detection)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/WEREWOLF-DEMON/Demon_vc_NSFW)
 
 Premium emoji, sticker aur video links: `config.py`.
 
