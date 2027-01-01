@@ -27,9 +27,9 @@ async def membership(event: ChatMemberUpdated, bot: Bot):
                 lambda p: ui.keyboard(ui.channel_row(p)))
     members = await bot.get_chat_member_count(chat.id)
     adder = event.from_user
-    await log(bot, f"{ui.e('add')} <b>ADDED TO A GROUP</b>\n"
-                   f"{ui.e('group')} {html.escape(chat.title)}\n"
-                   f"{ui.e('id')} <code>{chat.id}</code>\n"
-                   f"Members: <b>{members}</b>\n"
-                   f"Link: {'@' + chat.username if chat.username else 'private'}\n"
-                   f"{ui.e('user')} Added by: {ui.mention(adder.id, adder.full_name)}")
+    await log(bot, ui.title("add", "Added To A Group")
+              + f"{ui.e('group')} {html.escape(chat.title)}\n"
+              f"{ui.e('id')} <code>{chat.id}</code>\n"
+              f"{ui.sc('Members')}: <b>{members}</b>\n"
+              f"{ui.sc('Link')}: {'@' + chat.username if chat.username else ui.sc('private')}\n"
+              f"{ui.note('user', 'Added by')}: {ui.mention(adder.id, adder.full_name)}")
