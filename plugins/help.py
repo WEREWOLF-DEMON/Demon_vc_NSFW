@@ -1,4 +1,4 @@
-"""Help button usi message ko badalta hai (page jaisa), naya message nahi."""
+"""Help button usi message ko edit karke naya page kholta hai."""
 from aiogram import Bot, F, Router
 from aiogram.enums import ChatType
 from aiogram.filters import Command
@@ -33,9 +33,13 @@ async def pages(query: CallbackQuery, bot: Bot):
     owner = owner_here(user.id, message.chat.type)
     if page == "owner":
         if not owner:
-            await query.answer("Owner only.", show_alert=True)
+            await query.answer(ui.sc("Owner only."), show_alert=True)
             return
         text, keys = ui.owner_text(), ui.back_keys
+    elif page == "vc":
+        text, keys = ui.vc_text(), ui.back_keys
+    elif page == "mod":
+        text, keys = ui.mod_text(), ui.back_keys
     elif page == "help":
         text, keys = ui.help_text(), lambda p: ui.help_keys(p, owner)
     else:
