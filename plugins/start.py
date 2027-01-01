@@ -34,7 +34,7 @@ async def start(message: Message, bot: Bot):
     await video(bot, message.chat.id, START_VIDEO,
                 ui.welcome(me.first_name, ui.mention(user.id, user.full_name)),
                 lambda p: ui.start_keys(me.username, p))
-    await log(bot, f"{ui.e('star')} <b>NEW BOT START</b>\n"
-                   f"{ui.e('user')} {ui.mention(user.id, user.full_name)}\n"
-                   f"{ui.e('id')} <code>{user.id}</code>\n"
-                   f"Username: @{user.username or 'none'}")
+    await log(bot, ui.title("star", "New Bot Start")
+              + f"{ui.e('user')} {ui.mention(user.id, user.full_name)}\n"
+              f"{ui.e('id')} <code>{user.id}</code>\n"
+              f"{ui.sc('Username')}: {'@' + user.username if user.username else ui.sc('none')}")
