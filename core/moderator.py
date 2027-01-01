@@ -116,12 +116,12 @@ async def chat_unmute(bot, chat_id, user_id):
 async def notify(bot, chat_id, user_id, name, where):
     """where: v = voice chat, c = chat."""
     place = "Voice Chat" if where == "v" else "Chat"
-    text = (f"{ui.e('mute')} <b>USER MUTED</b> • {place}\n"
-            "━━━━━━━━━━━━━━\n"
-            f"{ui.e('user')} <b>User:</b> {ui.mention(user_id, name)}\n"
-            f"{ui.e('id')} <b>ID:</b> <code>{user_id}</code>\n"
-            f"{ui.e('shield')} <b>Reason:</b> Abusive language\n\n"
-            "<i>Only admins can unmute.</i>")
+    text = (f"{ui.e('mute')} <b>{ui.sc('User Muted')}</b> • {ui.sc(place)}\n"
+            f"{ui.LINE}\n"
+            f"{ui.e('user')} <b>{ui.sc('User')}:</b> {ui.mention(user_id, name)}\n"
+            f"{ui.e('id')} <b>{ui.sc('ID')}:</b> <code>{user_id}</code>\n"
+            f"{ui.e('shield')} <b>{ui.sc('Reason')}:</b> {ui.sc('Abusive language')}\n\n"
+            f"<i>{ui.sc('Only admins can unmute.')}</i>")
     await ui.send(
         bot.send_message, text, chat_id=chat_id,
         keys=lambda premium: ui.keyboard([ui.button(
@@ -146,10 +146,10 @@ async def mute_speaker(bot, assistant, chat_id, ssrc, reason):
     if not await can_manage_vc(assistant, chat_id):
         if time.monotonic() - warned.get(chat_id, -600) >= 600:
             warned[chat_id] = time.monotonic()
-            await bot.send_message(
-                chat_id, f"{ui.e('crown')} Abuse detected, but I cannot mute. "
-                         "Please make the assistant an admin with "
-                         "<b>Manage Video Chats</b>.")
+            await ui.send(bot.send_message, ui.note(
+                "crown", "Abuse detected, but I cannot mute. Please make the "
+                         "assistant an admin with Manage Video Chats."),
+                chat_id=chat_id)
         return
     muted_at[(chat_id, user_id)] = time.monotonic()
     try:
