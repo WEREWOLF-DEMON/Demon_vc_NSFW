@@ -1,6 +1,6 @@
 {
   "name": "Gali Guard Bot",
-  "description": "VC aur chat mein gaali par mute",
+  "description": "Mutes abusive users in voice chat and text chat",
   "stack": "container",
   "env": {
     "API_ID": {
@@ -16,11 +16,11 @@
       "required": true
     },
     "OWNER_ID": {
-      "description": "Aapki numeric ID",
+      "description": "Your numeric user ID",
       "required": true
     },
     "STRING_SESSION": {
-      "description": "Assistant ki Telethon v1 string",
+      "description": "Assistant Telethon v1 session string",
       "required": true
     },
     "MONGO_URL": {
@@ -48,7 +48,7 @@
       "value": "hi,en"
     },
     "ASR_WORKERS": {
-      "description": "Parallel aawaz",
+      "description": "Parallel audio workers",
       "required": false,
       "value": "2"
     }
