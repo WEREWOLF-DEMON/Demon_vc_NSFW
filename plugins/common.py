@@ -1,25 +1,54 @@
-"""Telegram ka "/" menu. Owner commands sirf owner ko dikhte hain."""
-from aiogram.types import (BotCommand, BotCommandScopeAllChatAdministrators,
-                           BotCommandScopeChat, BotCommandScopeDefault)
+"""Plugins ke kaam aane wale chhote functions."""
+import asyncio
 
-from config import OWNER_ID
+from aiogram import F
+from aiogram.enums import ChatType
 
-BASIC = [("start", "Start the bot"), ("help", "Help menu")]
-ADMIN = [("joinvc", "Start voice chat guard"), ("leavevc", "Stop voice chat guard"),
-         ("unmute", "Unmute a user (reply)")]
-OWNER = [("addword", "Add words"), ("delword", "Delete words"),
-         ("clearwords", "Delete all added words"), ("words", "View word list"),
-         ("stats", "Bot stats"), ("broadcast", "Broadcast a message"),
-         ("emojiid", "Get premium emoji ID"), ("stickerid", "Get sticker file ID")]
+from config import LOG_GROUP_ID, OWNER_ID
+from core import ui
+
+GROUP = F.chat.type.in_({ChatType.GROUP, ChatType.SUPERGROUP})
+OWNER = F.from_user.id == OWNER_ID      # doosron ko jawab nahi milta
+ADMINS = ("creator", "administrator")
+tasks = set()
 
 
-async def setup(bot):
-    for pairs, scope in (
-            (BASIC, BotCommandScopeDefault()),
-            (BASIC + ADMIN, BotCommandScopeAllChatAdministrators()),
-            (BASIC + OWNER, BotCommandScopeChat(chat_id=OWNER_ID))):
-        try:
-            await bot.set_my_commands(
-                [BotCommand(command=c, description=d) for c, d in pairs], scope=scope)
-        except Exception as error:      # owner ne abhi /start na kiya ho
-            print("Command menu error:", error)
+def later(coroutine):
+    task = asyncio.create_task(coroutine)
+    tasks.add(task)
+    task.add_done_callback(tasks.discard)
+
+
+async def delete_after(message, seconds=0):
+    await asyncio.sleep(seconds)
+    try:
+        await message.delete()
+    except Exception:
+        pass
+
+
+async def is_admin(bot, message):
+    if message.sender_chat and message.sender_chat.id == message.chat.id:
+        return True                       # anonymous admin
+    if message.from_user.id == OWNER_ID:
+        return True
+    member = await bot.get_chat_member(message.chat.id, message.from_user.id)
+    return member.status in ADMINS
+
+
+async def log(bot, text):
+    if not LOG_GROUP_ID:
+        return
+    try:
+        await ui.send(bot.send_message, text, chat_id=LOG_GROUP_ID)
+    except Exception as error:
+        print("Log group error:", error)
+
+
+async def video(bot, chat_id, url, caption, keys):
+    try:
+        await ui.send(bot.send_video, caption, keys, field="caption",
+                      chat_id=chat_id, video=url)
+    except Exception as error:            # video na chale to sirf text
+        print("Video error:", error)
+        await ui.send(bot.send_message, caption, keys, chat_id=chat_id)
