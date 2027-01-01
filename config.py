@@ -10,7 +10,7 @@ def env(name, default=""):
 def need(name):
     value = env(name)
     if not value:
-        sys.exit(f"Config var {name} khali hai. Heroku Settings mein bharo.")
+        sys.exit(f"Config var {name} is empty. Set it in Heroku Settings.")
     return value
 
 
@@ -30,7 +30,7 @@ ADDED_VIDEO = "https://files.catbox.moe/wleu9g.mp4"        # group mein add hone
 
 # =============== START STICKER ===============
 # Yahan sticker file_id (/stickerid se), .webp/.tgs link ya file path dalo
-START_STICKER = ""
+START_STICKER = env("START_STICKER", "")
 STICKER_SECONDS = 3       # itne second baad sticker delete
 VCJOIN_SECONDS = 20       # #JoinedVc message itne second baad delete
 
@@ -58,6 +58,23 @@ EMOJI = {
     "stats": "6032808241891644148",     # 📊
     "send": "5433614747381538714",      # 📤
     "words": "5346077597287589711",     # 📝
+}
+
+# =============== BUTTON PREMIUM EMOJI (STICKERS) ===============
+# Har button ke liye alag premium emoji ID. Khali "" = normal emoji.
+BUTTON_EMOJI = {
+    "add": "5397916757333654639",         # Add Me To Your Group
+    "channel": "5931641120458018914",     # Channel
+    "support": "6190204538293586266",     # Support
+    "help": "5436113877181941026",        # Help & Commands
+    "back": "5416081784641168838",        # Back
+    "voice": "5348409468176571918",       # Voice Chat (help page)
+    "moderation": "5346062337268785259",  # Moderation (help page)
+    "owner": "6147595662398590152",       # Owner Commands
+    "join": "5348409468176571918",        # Join Voice Chat
+    "unmute": "5456579379167501171",      # Unmute
+    "yes": "6267118537752450044",         # Yes, Delete All
+    "cancel": "5210952531676504517",      # Cancel
 }
 
 # ---------------- SPEECH ----------------
