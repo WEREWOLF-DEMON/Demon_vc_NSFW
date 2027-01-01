@@ -27,6 +27,14 @@ async def remove_words(raw):
     return old
 
 
+async def clear_words():
+    """Sirf owner ke add kiye words; built-in list rehti hai."""
+    total = len(words.words)
+    await mongo.words.delete_many({})
+    words.words.clear()
+    return total
+
+
 async def save(kind, chat_id, name=""):
     """kind: users ya chats."""
     if (kind, chat_id) not in known:
