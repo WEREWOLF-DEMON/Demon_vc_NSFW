@@ -1,16 +1,23 @@
 """/joinvc aur /leavevc (sirf admin)."""
 import html
 
-from aiogram import Bot, Router
+from aiogram import Bot, F, Router
 from aiogram.filters import Command
 from aiogram.types import Message
 from pytgcalls.types import AudioQuality, RecordStream
 
-from core import moderator, ui
-from plugins import vcjoin
+from core import db, moderator, ui
+from plugins.vcjoin import bring_assistant
 from plugins.common import GROUP, is_admin
 
 router = Router()
+
+
+@router.message(F.video_chat_started, GROUP)
+async def vc_started(message: Message, bot: Bot, assistant):
+    """VC shuru hote hi assistant group mein na ho to bula lo."""
+    await db.save("chats", message.chat.id, message.chat.title)
+    await bring_assistant(bot, assistant, message.chat.id)
 
 
 @router.message(Command("joinvc"), GROUP)
@@ -39,7 +46,6 @@ async def join_vc(message: Message, bot: Bot, assistant, calls):
                           ui.note("no", "Please start a voice chat first."))
             return
         await calls.record(chat_id, RecordStream(True, AudioQuality.LOW))
-        vcjoin.reset(chat_id)
         moderator.watching.add(chat_id)
         await ui.send(message.reply, (
             ui.title("mic", "Voice Guard Active")
@@ -57,7 +63,6 @@ async def leave_vc(message: Message, bot: Bot, calls):
                       ui.note("no", "Only group admins can use this command."))
         return
     moderator.watching.discard(message.chat.id)
-    vcjoin.reset(message.chat.id)
     try:
         await calls.leave_call(message.chat.id)
         await ui.send(message.reply, ui.note("ok", "Left the voice chat."))
