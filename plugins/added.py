@@ -6,13 +6,14 @@ from aiogram.types import ChatMemberUpdated
 
 from config import ADDED_VIDEO
 from core import db, moderator, ui
-from plugins.common import GROUP, log, video
+from plugins.common import GROUP, later, log, video
+from plugins.vcjoin import bring_assistant
 
 router = Router()
 
 
 @router.my_chat_member(GROUP)
-async def membership(event: ChatMemberUpdated, bot: Bot):
+async def membership(event: ChatMemberUpdated, bot: Bot, assistant):
     chat = event.chat
     was_out = event.old_chat_member.status in ("left", "kicked")
     if event.new_chat_member.status in ("left", "kicked"):
@@ -20,6 +21,8 @@ async def membership(event: ChatMemberUpdated, bot: Bot):
         await db.delete("chats", chat.id)
         return
     await db.save("chats", chat.id, chat.title)
+    if event.new_chat_member.status == "administrator":
+        later(bring_assistant(bot, assistant, chat.id))
     if not was_out:
         return
     me = await bot.me()
