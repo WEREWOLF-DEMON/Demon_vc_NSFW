@@ -1,4 +1,8 @@
-"""VC mein koi aaye to #JoinedVc message (kuchh second baad delete)."""
+"""VC mein koi aaye to #JoinedVc message.
+
+/joinvc zaroori nahi, assistant ko VC mein hone ki zaroorat nahi.
+Bas assistant group ka member hona chahiye (bot ko Telegram VC list nahi deta).
+"""
 import asyncio
 import time
 
@@ -7,16 +11,21 @@ from telethon.tl.functions.phone import GetGroupParticipantsRequest
 from telethon.tl.types import UpdateGroupCallParticipants
 
 from config import VCJOIN_SECONDS
-from core import moderator, ui
+from core import db, moderator, ui
 from plugins.common import delete_after, later
 
-POLL_SECONDS = 15  # Telegram update miss ho to itni der mein pakdo
+POLL_SECONDS = 15  # har itne second mein VC check
 recent = {}       # (chat_id, user_id) -> time, baar-baar message na aaye
 members = {}      # chat_id -> VC mein abhi kaun hai
+groups = set()    # bot ke saare groups
 
 
-def reset(chat_id):
-    members.pop(chat_id, None)
+async def bring_assistant(bot, assistant, chat_id):
+    """Assistant ko group mein lao (VC mein nahi)."""
+    try:
+        await moderator.ensure_joined(bot, assistant, chat_id)
+    except Exception as error:
+        print("Assistant add:", chat_id, error)
 
 
 def greet(bot, chat_id, user_id):
@@ -43,24 +52,38 @@ async def current_users(assistant, chat_id):
 
 
 async def poll_once(bot, assistant):
-    for chat_id in list(moderator.watching):
+    groups.clear()
+    groups.update(await db.ids("chats"))
+    # Ek hi request list se pata chalta hai kis group ki VC mein log hain
+    async for dialog in assistant.iter_dialogs():
+        chat_id = dialog.id
+        if chat_id not in groups:
+            continue
+        if not (getattr(dialog.entity, "call_active", False)
+                and getattr(dialog.entity, "call_not_empty", False)):
+            members[chat_id] = set()             # VC band ya khali
+            moderator.calls_cache.pop(chat_id, None)
+            continue
         try:
             users = await current_users(assistant, chat_id)
         except Exception as error:
             moderator.calls_cache.pop(chat_id, None)
-            print("VC poll:", error)
+            print("VC poll:", chat_id, error)
             continue
         old = members.get(chat_id)
         members[chat_id] = users
-        if old is not None:          # pehli baar sirf list yaad rakho
+        if old is not None:          # restart ke baad pehli baar sirf yaad rakho
             for user_id in users - old:
                 greet(bot, chat_id, user_id)
 
 
 async def poll(bot, assistant):
     while True:
+        try:
+            await poll_once(bot, assistant)
+        except Exception as error:       # loop kabhi band na ho
+            print("VC poll:", error)
         await asyncio.sleep(POLL_SECONDS)
-        await poll_once(bot, assistant)
 
 
 def vc_link(chat, message_id):
@@ -94,7 +117,7 @@ def watch(bot, assistant):
     @assistant.on(events.Raw(UpdateGroupCallParticipants))
     async def on_participants(update):
         chat_id = moderator.chat_of_call.get(update.call.id)
-        if chat_id not in moderator.watching:
+        if chat_id not in groups:
             return
         for p in update.participants:
             if not p.just_joined or p.left or p.is_self:
