@@ -1,8 +1,7 @@
-"""Har feature ek alag plugin. Naya plugin banao to ORDER mein naam jodo."""
 import importlib
 
 # guard sabse aakhir mein (wo bache hue saare group messages leta hai)
-ORDER = ["start", "help", "added", "vc", "unmute", "words", "tools",
+ORDER = ["start", "help", "added", "vc", "unmute", "words", "tools", "getlink",
          "broadcast", "guard"]
 
 
