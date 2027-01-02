@@ -9,7 +9,8 @@ ADMIN = [("joinvc", "Start voice chat guard"), ("leavevc", "Stop voice chat guar
          ("unmute", "Unmute a user (reply)")]
 OWNER = [("addword", "Add words"), ("delword", "Delete words"),
          ("clearwords", "Delete all added words"), ("words", "View word list"),
-         ("stats", "Bot stats"), ("broadcast", "Broadcast a message"),
+         ("stats", "Bot stats"), ("getlink", "Group link and members"),
+         ("broadcast", "Broadcast a message"),
          ("emojiid", "Get premium emoji ID"), ("stickerid", "Get sticker file ID")]
 
 
