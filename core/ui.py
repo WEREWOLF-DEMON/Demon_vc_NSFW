@@ -1,4 +1,3 @@
-"""Stylish messages, colour buttons, premium emoji (na chale to normal)."""
 import html
 import re
 
@@ -156,6 +155,7 @@ def owner_text():
         ("no", "/clearwords — Delete all added words"),
         ("words", "/words — View the word list"),
         ("stats", "/stats — Users and groups"),
+        ("group", "/getlink chat_id — Group link and members"),
         ("send", "/broadcast — Send to all groups"),
         ("send", "/broadcast -user — Send to groups and users"),
         ("star", "/emojiid — Get a premium emoji ID"),
